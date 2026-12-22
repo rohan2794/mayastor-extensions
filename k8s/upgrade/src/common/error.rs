@@ -456,6 +456,15 @@ pub enum Error {
         object: Box<Container>,
     },
 
+    /// Error in serializing eventing.aggregator.initContainers.containers.
+    #[snafu(display(
+        "Failed to serialize .eventing.aggregator.initContainers.containers {object:?}: {source}",
+    ))]
+    SerializeEventingAggregatorInitContainersToJson {
+        source: serde_json::Error,
+        object: Box<Container>,
+    },
+
     /// Error in serializing base.initCoreContainers.containers.
     #[snafu(display(
         "Failed to serialize .base.initCoreContainers.containers {object:?}: {source}",
